@@ -1,3 +1,4 @@
+import os
 from api_handler import get_stock_data
 from utils.preprocessing import preprocess_data_with_sentiment, prepare_data
 from keras.optimizers import Adam, AdamW
@@ -23,7 +24,7 @@ combined_data = pd.concat(all_data, ignore_index=True)
 
 # Preprocess the combined stock data and add sentiment as a feature
 combined_data_scaled, scaler = preprocess_data_with_sentiment(
-    combined_data, stock_symbol=None, api_key='6033221f384f4e4395d7410df82c3fdd'
+    combined_data, stock_symbol=None, api_key=os.getenv("NEWSAPI_KEY", "")
 )
 X, y = prepare_data(combined_data_scaled, time_step=60)
 

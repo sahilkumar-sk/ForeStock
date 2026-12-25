@@ -1,0 +1,14 @@
+flask
+yfinance
+textblob
+ta
+pandas
+numpy
+scikit-learn
+tensorflow
+keras
+keras-tuner
+transformers
+requests
+matplotlib
+pytest

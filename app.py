@@ -1,3 +1,4 @@
+import os
 import yfinance as yf
 import pandas as pd
 from flask import Flask, render_template, jsonify, request, send_file
@@ -110,7 +111,7 @@ def generate_predictions_csv(ticker, predictions_1_day, predictions_15_days, pre
 def home():
     trending_stocks = get_trending_stocks()
 
-    api_key = "6033221f384f4e4395d7410df82c3fdd"
+    api_key = os.getenv("NEWSAPI_KEY", "")
     articles = fetch_stock_market_news(api_key)
     articles = remove_duplicates(articles)
 
@@ -193,7 +194,7 @@ def predict_api():
 
 @app.route('/news')
 def news():
-    api_key = "6033221f384f4e4395d7410df82c3fdd"  # Replace with your actual API key
+    api_key = os.getenv("NEWSAPI_KEY", "")
     stock_symbol = request.args.get('stock', 'stock market')  # Default to "stock market" if no stock is specified
     
     # Fetch news articles

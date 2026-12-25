@@ -1,3 +1,4 @@
+import os
 import io
 import pandas as pd
 import numpy as np
@@ -23,7 +24,7 @@ def get_predicted_prices(stock_symbol, prediction_days=[1, 15, 30], download_csv
             raise ValueError(f"No data fetched for stock symbol: {stock_symbol}")
 
         df_test_scaled, scaler = preprocess_data_with_sentiment(
-            df_test, stock_symbol, api_key='6033221f384f4e4395d7410df82c3fdd'
+            df_test, stock_symbol, api_key=os.getenv("NEWSAPI_KEY", "")
         )
         X_test, _ = prepare_data(df_test_scaled, time_step=60)
 

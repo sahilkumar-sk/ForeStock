@@ -1,3 +1,4 @@
+import os
 import requests
 from textblob import TextBlob
 import logging
@@ -57,8 +58,8 @@ def get_daily_sentiment(articles):
 
 # Test block to allow user input
 if __name__ == "__main__":
-    # Replace with your actual API key
-    api_key = "6033221f384f4e4395d7410df82c3fdd"  # Replace with your NewsAPI key
+  
+    api_key = os.getenv("NEWSAPI_KEY", "")
     
     # Get stock name from the user
     stock_symbol = input("Enter the stock name or symbol: ").strip()

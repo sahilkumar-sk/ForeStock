@@ -61,7 +61,7 @@ Includes tests for:
 ## Project Structure
 
 ```
-oreStock/
+ForeStock/
 │
 ├── app.py
 ├── api_handler.py
@@ -73,7 +73,7 @@ oreStock/
 ├── Static/
 ├── utils/
 │ └── preprocessing.py
-├── tests/
+├── test_*.py
 └── stock_prediction_model_with_tuned_hyperparameters.keras
 ```
 
@@ -95,10 +95,11 @@ pip install -r requirements.txt
 
 ### 3️ Add your NewsAPI key
 
-In `fetch_news.py` and `app.py`, replace:
+Set it as an environment variable. Do not write it in the code.
 
 ```
-api_key = "YOUR_NEWSAPI_KEY"
+set NEWSAPI_KEY=your_key        # Windows
+export NEWSAPI_KEY=your_key     # macOS / Linux
 ```
 
 ### 4️ Run the application
